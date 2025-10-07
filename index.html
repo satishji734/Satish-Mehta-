@@ -1,0 +1,111 @@
+<!doctype html>
+
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Satish Mehta Tips - Cricket Channel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Roboto:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#b71515;--white:#fff;--muted:rgba(255,255,255,0.85)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Roboto,system-ui,Segoe UI,Arial}
+    body{background:#000;color:var(--white);display:flex;align-items:flex-start;justify-content:center}.hero{width:100%;max-width:420px;min-height:100vh;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background-image:url('dp.jpg');background-size:cover;background-position:center;filter:brightness(0.45);}
+.overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.1),rgba(0,0,0,0.55));}
+
+.dp{position:absolute;top:16px;left:16px;width:60px;height:60px;border-radius:50%;border:2px solid var(--white);background:url('dp.jpg') center/cover no-repeat;box-shadow:0 0 10px rgba(0,0,0,0.6)}
+
+.content{position:relative;padding:100px 18px 40px;display:flex;flex-direction:column;align-items:center;gap:18px}
+
+.channel-name{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;color:#f1f1f1;text-align:center;margin-top:10px}
+
+.title{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;margin-top:8px;text-align:center}
+
+.count{font-family:Montserrat,sans-serif;font-weight:800;font-size:110px;line-height:1;color:var(--white);text-align:center;margin:0}
+.sub{font-size:20px;color:var(--muted);margin-top:-6px}
+
+.badge{background:rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px}
+
+.claims{width:100%;text-align:center;margin-top:6px}
+.claims p{margin:6px 0;font-weight:600}
+
+.join-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 22px;background:var(--accent);color:var(--white);font-weight:700;border-radius:8px;border:4px solid rgba(0,0,0,0.25);box-shadow:0 8px 0 rgba(0,0,0,0.25);text-decoration:none;font-size:18px}
+.join-wrap{width:100%;display:flex;justify-content:center;margin-top:6px}
+
+.footer-text{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;letter-spacing:1px;margin-top:12px;text-align:center}
+
+.feedback{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.6));padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.feedback .btn{background:rgba(255,255,255,0.9);color:#111;padding:8px 12px;border-radius:999px;font-weight:700;border:none}
+
+@media(min-width:520px){.hero{border-radius:14px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.6)}}
+
+  </style>
+</head>
+<body>
+  <div class="hero" id="hero">
+    <div class="bg"></div>
+    <div class="overlay"></div>
+    <div class="dp"></div><div class="content">
+  <div class="channel-name">Satish Mehta Tips</div>
+  <div class="title">Ram Ram Ladle!!</div>
+
+  <div style="display:flex;flex-direction:column;align-items:center">
+    <div class="count" id="count">56</div>
+    <div class="sub">Seconds Left</div>
+  </div>
+
+  <div class="badge">⚡ 100/100 MATCHED PASSED ⚡</div>
+
+  <div class="claims">
+    <p>⚡ Aisa Kaam Dunga Ladle Paisa Rakhne Ka Jagah Ni Hoga Apke Pass ⚡</p>
+    <p>⚡ 🔥100% Accurate🔥 ⚡</p>
+  </div>
+
+  <div class="join-wrap">
+    <a id="joinBtn" class="join-btn" href="https://t.me/+3oxkErBOcoE2Nzhl" role="button" aria-label="Join channel">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      JOIN THE CHANNEL NOW
+    </a>
+  </div>
+
+  <div class="footer-text">CRICKET KA SABSE BADA TIPPER</div>
+
+</div>
+
+<div class="feedback" id="feedback">
+  <div>Was this page worth your time?</div>
+  <div style="display:flex;gap:8px">
+    <button class="btn" id="yesBtn">Yes</button>
+    <button class="btn" id="noBtn">No</button>
+  </div>
+</div>
+
+  </div>  <script>
+    const START_SECONDS = 60;
+    let seconds = START_SECONDS - 4;
+    const countEl = document.getElementById('count');
+
+    function updateCount() {
+      countEl.textContent = String(seconds).padStart(2, '0');
+      seconds--;
+      if (seconds < 0) { seconds = START_SECONDS; }
+    }
+    updateCount();
+    setInterval(updateCount, 1000);
+
+    document.getElementById('yesBtn').addEventListener('click', function(){
+      this.textContent = 'Thanks!';
+      this.disabled = true;
+    });
+    document.getElementById('noBtn').addEventListener('click', function(){
+      this.textContent = 'Sorry!';
+      this.disabled = true;
+    });
+  </script></body>
+</html>
